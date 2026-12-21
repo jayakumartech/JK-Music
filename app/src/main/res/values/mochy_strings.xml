@@ -390,7 +390,7 @@
         <item quantity="other">%d plays waiting to send</item>
     </plurals>
     <string name="scrobble_all_sent">All sent</string>
-    <string name="scrobble_send_later">Couldn\'t send them yet. Mochy keeps trying whenever you\'re online.</string>
+    <string name="scrobble_send_later">Couldn\'t send them yet. JK Music keeps trying whenever you\'re online.</string>
     <string name="scrobble_signed_in">Signed in to %1$s as %2$s. Songs you play are scrobbled from now on.</string>
     <string name="scrobble_signed_out">%1$s signed out of JK Music. Sign in again in Settings → Integrations to keep scrobbling.</string>
     <string name="scrobble_sign_in_body">Use your %1$s username and password. JK Music only keeps the sign-in key %1$s sends back, never your password.</string>
