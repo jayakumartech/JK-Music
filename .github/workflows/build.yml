@@ -52,6 +52,11 @@ jobs:
               -dname "CN=Android Debug,O=Android,C=US"
           fi
 
+      - name: Verify JK Music application ID
+        run: |
+          grep -F 'applicationId = "com.jayakumartech.jkmusic"' app/build.gradle.kts
+          echo "Verified application ID: com.jayakumartech.jkmusic"
+
       - name: Build Debug APK
         env:
           LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
