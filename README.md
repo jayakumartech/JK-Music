@@ -2,6 +2,8 @@
 
 <div align="center">
 
+<img src="docs/branding/jk-music-logo.png" alt="JK Music logo" width="260" />
+
 **Your music. Your library. Your player.**
 
 An open-source Android music player fork maintained as **JK Music**.
