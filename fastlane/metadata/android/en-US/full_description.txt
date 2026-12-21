@@ -1,17 +1,19 @@
-A Material 3 YouTube Music client for Android
+JK Music is an Android music player built around your music library and listening experience.
 
 <br><b>Features:</b>
 
-- Play songs from YT/YT Music without ads
+- Play music from supported online sources
 - Background playback
-- Search songs, videos, albums, and playlists from YouTube Music
-- Library management
-- Cache and download songs for offline playback
+- Search songs, videos, albums, and playlists from supported providers
+- Local music library management
+- Cache and download supported tracks for offline listening
 - Synchronized lyrics
 - Skip silence
 - Audio normalization
-- Dynamic theme
-- Localization
+- Dynamic theming
+- Multiple languages
 - Android Auto support
 - Personalized quick picks
-- Material 3
+- Material 3 interface
+
+Online features depend on third-party providers and may change or become unavailable. JK Music does not host or distribute music. Use connected services in accordance with their terms and applicable copyright laws.
