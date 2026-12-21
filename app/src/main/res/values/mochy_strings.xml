@@ -392,7 +392,7 @@
     <string name="scrobble_all_sent">All sent</string>
     <string name="scrobble_send_later">Couldn\'t send them yet. Mochy keeps trying whenever you\'re online.</string>
     <string name="scrobble_signed_in">Signed in to %1$s as %2$s. Songs you play are scrobbled from now on.</string>
-    <string name="scrobble_signed_out">%1$s signed Mochy out. Sign in again in Settings → Integrations to keep scrobbling.</string>
+    <string name="scrobble_signed_out">%1$s signed out of JK Music. Sign in again in Settings → Integrations to keep scrobbling.</string>
     <string name="scrobble_sign_in_body">Use your %1$s username and password. JK Music only keeps the sign-in key %1$s sends back, never your password.</string>
     <string name="scrobble_token_sign_in_body">Paste your %1$s user token. You can copy it from your %1$s settings page.</string>
     <string name="scrobble_username_hint">Your %1$s username</string>
@@ -844,7 +844,7 @@
     <string name="discord_clear_on_pause">Clear status when paused</string>
     <string name="discord_clear_on_pause_desc">Takes the song off your profile as soon as you pause, and puts it back when you play again.</string>
     <string name="discord_login_note">Opens Discord\'s own login page in your browser. Your password stays with Discord.</string>
-    <string name="discord_permissions_note">Discord\'s page also lists your friends and invites, because they come bundled with status sharing. Mochy only reads your name and picture, and shows what you\'re playing.</string>
+    <string name="discord_permissions_note">Discord\'s page also lists your friends and invites, because they come bundled with status sharing. JK Music only reads your name and picture, and shows what you\'re playing.</string>
     <string name="discord_button_text_variables">Variables: {song_name}, {artist_name}, {album_name}</string>
     <string name="discord_rpc_preview">Rich Presence Preview</string>
     <string name="discord_presence">Presence</string>
