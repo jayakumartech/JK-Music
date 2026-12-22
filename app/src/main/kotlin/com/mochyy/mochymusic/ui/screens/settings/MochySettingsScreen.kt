@@ -261,7 +261,7 @@ fun MochySettingsScreen(navController: NavController, pane: SettingsPane? = null
                                             Icon(
                                                 painter = painterResource(section.iconRes),
                                                 contentDescription = null,
-                                                tint = Color.Unspecified,
+                                                tint = Color.White,
                                                 modifier = Modifier.size(18.dp)
                                             )
                                         }
@@ -517,7 +517,7 @@ fun MochySettingsScreen(navController: NavController, pane: SettingsPane? = null
                     Icon(
                         painter = painterResource(R.drawable.jk_music_logo),
                         contentDescription = stringResource(R.string.app_name),
-                        tint = Color.White,
+                        tint = Color.Unspecified,
                         modifier = Modifier.size(SettingsMarkSize),
                     )
                     Text(
