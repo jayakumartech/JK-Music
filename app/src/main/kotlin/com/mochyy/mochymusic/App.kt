@@ -1,4 +1,5 @@
 // App.kt
+// Based on Mochy Music (https://github.com/realidkroo/mochy-music), licensed under GPL-3.0.
 
 package com.mochyy.mochymusic
 

@@ -1,0 +1,76 @@
+name: Sync Upstream Mochy-Music
+
+on:
+  schedule:
+    # Run once a day at 03:00 UTC to check for new upstream updates
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync_upstream:
+    name: Open PR for upstream updates
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Check upstream Mochy-Music for new commits
+        id: check
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git remote add upstream https://github.com/realidkroo/Mochy-Music.git
+          git fetch upstream main
+
+          # Check if upstream/main has any commits not yet in origin/main
+          BEHIND_COUNT=$(git rev-list --count HEAD..upstream/main)
+          echo "behind_count=$BEHIND_COUNT" >> "$GITHUB_OUTPUT"
+          echo "Commits in upstream/main not in main: $BEHIND_COUNT"
+
+      - name: Create or update sync Pull Request
+        if: steps.check.outputs.behind_count != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          SYNC_BRANCH="sync/upstream-mochy-main"
+          UPSTREAM_SHA=$(git rev-parse --short upstream/main)
+
+          git checkout -B "$SYNC_BRANCH" origin/main
+
+          if git merge --no-edit --no-ff upstream/main; then
+            echo "Clean merge succeeded."
+            CONFLICT_NOTE="This branch merged cleanly with upstream \`realidkroo/Mochy-Music\` (\`$UPSTREAM_SHA\`). Please wait for CI checks and review before merging."
+          else
+            echo "Merge conflict detected; staging upstream state on conflict branch for review."
+            git merge --abort
+            # Save the upstream pointer as a separate PR comment/body notice without breaking main
+            echo "::warning::Merge conflicts found with upstream/main ($UPSTREAM_SHA). Manual resolution is required."
+            echo "CONFLICT_FILES=$(git merge-tree --write-tree HEAD upstream/main | tail -n +2 | head -n 40 || true)"
+            exit 1
+          fi
+
+          git push --force-with-lease origin "$SYNC_BRANCH"
+
+          EXISTING_PR=$(gh pr list --head "$SYNC_BRANCH" --state open --json number --jq '.[0].number')
+          if [ -z "$EXISTING_PR" ]; then
+            gh pr create \
+              --base main \
+              --head "$SYNC_BRANCH" \
+              --title "Sync upstream Mochy-Music ($UPSTREAM_SHA)" \
+              --body "Automated upstream sync from \`realidkroo/Mochy-Music\` (\`main\` @ \`$UPSTREAM_SHA\`).
+
+          $CONFLICT_NOTE
+
+          - Upstream commits included: ${{ steps.check.outputs.behind_count }}
+          - Never overwrites \`main\` directly — review branding, credits, and build checks before merging."
+          else
+            echo "Open sync PR #$EXISTING_PR updated with latest upstream commits ($UPSTREAM_SHA)."
+          fi

@@ -1,0 +1,25 @@
+JK Music — Attribution & Notice
+================================
+
+JK Music started life as a fork of Mochy Music by realidkroo:
+https://github.com/realidkroo/mochy-music
+
+This project is licensed under the GNU General Public License v3.0 (GPL-3.0).
+See LICENSE in the repository root for the full license text.
+
+JK Music modifies the original codebase with its own branding, launcher icons,
+application ID (com.jayakumartech.jkmusic), and project documentation.
+All original copyright notices, licenses, and upstream credits remain intact.
+
+Upstream projects that Mochy Music and JK Music build upon:
+- Mochy Music: https://github.com/realidkroo/mochy-music
+- ViviMusic:   https://github.com/vivizzz007Z/vivi-music
+- Metrolist:   https://github.com/mostafaalagamy/Metrolist
+- SimpMusic:   https://github.com/maxrave-dev/SimpMusic
+- ArchiveTune: https://github.com/rukamori/ArchiveTune
+- RiMusic:     https://github.com/fast4x/RiMusic
+- LRCLIB:      https://github.com/tranxuanthang/lrclib
+- AutoEQ:      https://autoeq.app/
+
+All third-party libraries and providers (such as providers/innertube) keep
+their own original authors, licenses, and credits.

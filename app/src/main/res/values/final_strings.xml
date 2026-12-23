@@ -2,7 +2,7 @@
 <resources>
     <!-- Clipboard labels -->
     <string name="final_clipboard_streaming_link">Streaming link</string>
-    <string name="final_clipboard_room">Mochy room code</string>
+    <string name="final_clipboard_room">JK Music room code</string>
 
     <!-- Account import -->
     <string name="final_account_getting_ready">Getting ready…</string>
@@ -38,8 +38,8 @@
     <string name="final_csv_no_songs_found">No songs found. Invalid file, or perhaps no song matches were found.</string>
     <string name="final_shared_audio_import_failed">Couldn\'t import that</string>
     <plurals name="final_shared_audio_imported">
-        <item quantity="one">Imported %1$d song to Mochy</item>
-        <item quantity="other">Imported %1$d songs to Mochy</item>
+        <item quantity="one">Imported %1$d song to JK Music</item>
+        <item quantity="other">Imported %1$d songs to JK Music</item>
     </plurals>
 
     <!-- Bundled module zip checks -->
