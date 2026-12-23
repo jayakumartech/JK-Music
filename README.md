@@ -32,6 +32,94 @@ The project is intended to provide a feature-rich listening experience, includin
 
 Availability of online services depends on their providers and may change without notice.
 
+## JK Music development tracker
+
+> This section is the live project log for the JK Music fork. It is updated after each development batch. A task is marked **Done** only after the change is present on `main` and the stated verification has been performed. Planned work is not a promise of a release date.
+
+### Current project status
+
+- **Branch:** `main`
+- **Latest checked commit:** `b4fc3d07a055b283cc94291145b68fbc647c7479`
+- **Current phase:** Project branding and build verification
+- **Release status:** No verified JK Music APK release yet
+- **Build status:** Not verified; no GitHub Actions run or APK artifact was visible during the latest check.
+- **Important:** A committed source change is not the same as a successfully built or tested APK.
+
+### Completed and committed
+
+- [x] Fork established under `jayakumartech/JK-Music`; work continues in this repository and on `main`.
+- [x] Project README updated with JK Music identity, project description, build guidance, privacy notes and upstream credits.
+- [x] JK Music logo asset added to `docs/branding/jk-music-logo.png`.
+- [x] Android launcher and splash branding resources updated to use the JK Music logo.
+- [x] CI workflow updated to check the application ID `com.jayakumartech.jkmusic` and build the Universal FOSS Debug variant.
+- [x] README-only changes are excluded from triggering a build, while documentation branding assets are not excluded.
+- [x] About screen branding updated to show JK Music and use the JK Music logo.
+- [x] Settings screen branding icon updated to use the JK Music logo.
+- [x] Follow-up correction committed to preserve the normal Settings section icon tint and avoid tinting the JK Music logo.
+
+### Current batch — branding and project tracking
+
+- [x] About and Settings branding source changes committed.
+- [x] Settings icon tint correction committed.
+- [ ] Complete source-wide review for remaining user-visible Mochy branding.
+- [ ] Review launcher, splash and adaptive icon resources on supported Android versions.
+- [ ] Verify the logo resource exists and renders correctly in a real build.
+- [ ] Run the configured GitHub Actions build and inspect its result.
+- [ ] Download/install the generated APK and perform a basic launch check.
+
+### Next development batches
+
+#### Batch 1 — Finish branding audit
+- Search the app UI, strings, notifications, widgets and resources for old user-facing branding.
+- Replace only user-visible product branding where appropriate.
+- Keep package names, database identifiers, migration/schema names, upstream credits, copyright notices and license text intact unless a separate compatibility-safe migration is designed.
+- Check app name, launcher label, splash screen, About and Settings screens.
+
+#### Batch 2 — Build and CI verification
+- Confirm the workflow is enabled and triggers on the intended branch.
+- Run `assembleUniversalFossDebug` through GitHub Actions.
+- Fix build errors before moving forward.
+- Confirm the APK artifact exists and can be downloaded.
+- Record the workflow run URL, result and artifact name here.
+
+#### Batch 3 — Install and core playback QA
+- Install the debug APK on an Android device.
+- Check first launch, permissions and local audio scan.
+- Test playback, pause/resume, seek, next/previous and background playback.
+- Test playlists, queue, albums, artists, search and lyrics where available.
+- Record device/Android version, pass/fail results and reproducible bugs.
+
+#### Batch 4 — UI, settings and device compatibility
+- Review light/dark themes, navigation, dialogs, sheets and settings.
+- Check notification and lock-screen controls, audio focus, headset/Bluetooth behavior and app restart behavior.
+- Check layout and stability across relevant screen sizes and Android versions.
+
+#### Batch 5 — Privacy, security and reliability review
+- Review permissions, exported components, deep links and intent handling.
+- Check API keys/secrets handling and ensure no credentials are committed.
+- Review third-party sign-in and session handling without collecting user passwords.
+- Review backup, local data and error handling.
+- Fix and retest any confirmed issues.
+
+#### Batch 6 — Release readiness
+- Confirm GPL-3.0 and all upstream attribution/notices are preserved.
+- Decide version number and release notes after QA.
+- Produce and verify a release build and APK.
+- Publish a GitHub Release only after the build and device tests pass.
+
+### Batch update rules
+
+After every batch, update this tracker with:
+1. What changed and the exact files/features affected.
+2. What was tested and the actual pass/fail result.
+3. Any unresolved issue or blocker.
+4. Commit SHA and GitHub link.
+5. The next batch to work on.
+
+Never mark a task complete based only on code being written or committed. If a test has not run, label it **Not tested**. If a build has not succeeded, label it **Not verified**.
+
+---
+
 ## Installation
 
 There is no verified public JK Music APK release yet.
